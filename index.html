@@ -477,6 +477,22 @@ const TECHNIQUES = [
 // UNUSED_PUBLICATIONS below and is not rendered.
 const PUBLICATIONS = [
   {
+    year: "2026", type: "preprint",
+    title: "The pecten oculi regulates pH in the bird eye",
+    authors: "Mikkelsen, A.V.G.T., Fog, M.H., Bundgaard, A., Kristensen, F.T., Vorup-Jensen, T., Wang, T., Williams, C.J.A., Damsgaard, C.",
+    venue: "bioRxiv (posted 25 November 2026)",
+    note: "Shows that vitreous pH in the chicken eye stays close to blood pH despite CO\u2082 from the outer retina and lactic acid from the anoxic inner retina, and localises carbonic anhydrase 2 and vacuolar-type H\u207a-ATPase to the pecten oculi.",
+    links: [{label:"DOI", href:"https://doi.org/10.64898/2026.11.24.768906"}]
+  },
+  {
+    year: "2026", type: "article",
+    title: "Development of retinal oxygen secretion in zebrafish",
+    authors: "Rasmussen, A.S.S., Christensen, O.B., Williams, C.J.A., Menke, A., Kj\u00e6r-S\u00f8rensen, K., Oxvig, C., Nielsen, R., Damsgaard, C.",
+    venue: "Comparative Biochemistry and Physiology A, 323, 112100",
+    note: "Establishes oxygen secretion in the adult zebrafish retina and tracks how the choroid rete mirabile and the Root effect develop, finding that they are not acquired in the order their evolutionary history would suggest.",
+    links: [{label:"DOI", href:"https://doi.org/10.1016/j.cbpa.2026.112100"}]
+  },
+  {
     year: "2026", type: "article",
     title: "Oxygen-free metabolism in the inner bird retina supported by the pecten",
     authors: "Damsgaard, C., Skøtt, M.V., Williams, C.J.A., Malte, H., Kidmose, C.K., Busk, M., Dedek, K., Konradsen, A.H., Rasmussen, A.S.S., Thomsen, J.S., Mikkelsen, A.V.G.T., Johannsen, K.S., Vendelbo, M., Revsbech, N.P., Elemans, C.P.H., Mouritsen, H., Kalucka, J., Lin, L., Iversen, N.K., Wang, T., Lauridsen, H., Nyengaard, J.R.",
@@ -791,6 +807,8 @@ const ALUMNI = [
 // To bring it back: rename this to NEWS, restore the <section id="news">
 // markup, the nav link and the renderer. The .news-item CSS is still there.
 const UNUSED_NEWS = [
+  { date:"2026", text:"Anna\u2019s preprint on pH regulation by the pecten oculi is posted on <i>bioRxiv</i>." },
+  { date:"2026", text:"Anne Sofie\u2019s paper on the development of retinal oxygen secretion in zebrafish is published in <i>Comparative Biochemistry and Physiology A</i>." },
   { date:"2026", text:"Christian starts as Associate Professor, Department of Biology, Aarhus University." },
   { date:"2026", text:"Our paper on oxygen-free metabolism in the bird retina is published in <i>Nature</i>." },
   { date:"2025", text:"Awarded a DFF Sapere Aude grant." },
@@ -825,6 +843,9 @@ document.getElementById("funding-list").innerHTML = FUNDING.map(f => `
   </div>
 `).join("");
 
+// Suffix shown after the venue, by publication type. "article" shows nothing.
+const PUB_KIND = { chapter: " \u00b7 book chapter", preprint: " \u00b7 preprint, not peer reviewed" };
+
 const renderPub = p => {
   const linkHtml = p.links && p.links.length
     ? p.links.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")
@@ -835,7 +856,7 @@ const renderPub = p => {
     <div>
       <h3>${p.title}</h3>
       <p class="authors">${p.authors}</p>
-      <p class="venue">${p.venue}${p.type === "chapter" ? " · book chapter" : ""}${!p.note ? linkHtml : ""}</p>
+      <p class="venue">${p.venue}${PUB_KIND[p.type] || ""}${!p.note ? linkHtml : ""}</p>
       ${p.note ? `<p class="note">${p.note}${linkHtml}</p>` : ""}
     </div>
   </div>
