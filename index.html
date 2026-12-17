@@ -290,6 +290,7 @@
       <a href="#techniques">Techniques</a>
       <a href="#publications">Publications</a>
       <a href="#team">Team</a>
+      <a href="#news">News</a>
       <a href="#funding">Funding</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -371,6 +372,15 @@
       <p>Former students and postdocs.</p>
     </div>
     <div id="alumni-list"><!-- populated from LAB CONTENT below --></div>
+  </section>
+
+  <!-- ================= NEWS ================= -->
+  <section id="news" class="wrap">
+    <div class="section-head">
+      <h2>News</h2>
+      <p>Grants, papers, talks and lab milestones.</p>
+    </div>
+    <div id="news-list"><!-- populated from LAB CONTENT below --></div>
   </section>
 
   <!-- ================= FUNDING ================= -->
@@ -459,17 +469,17 @@ const TECHNIQUES = [
     text:"Mapping physiological traits across vertebrate phylogenies to separate genuine adaptation from shared ancestry." },
   { name:"Vascular microsurgery",
     text:"Cannulation and catheterization of the ocular and systemic circulation for chronic measurement and manipulation in the living animal." },
-  { name:"Tissue O\u2082, CO\u2082 and pH measurements in time and space",
+  { name:"Tissue O₂, CO₂ and pH measurements in time and space",
     text:"Microsensor profiling through intact tissue, resolving gas and proton gradients micrometre by micrometre in vivo." },
   { name:"Transcriptomics (bulk, single-cell and spatial)",
     text:"Locating gene expression to individual cells and to their position within the tissue." },
   { name:"Acid-base regulation in blood and tissues",
     text:"Extracellular and intracellular pH regulation, from whole-blood chemistry to the transporters that set cellular pH." },
   { name:"Electroretinography",
-    text:"Recording the retina\u2019s electrical response in vivo to test how vision holds up under hypoxia, hypoglycaemia and pharmacological challenge." },
+    text:"Recording the retina’s electrical response in vivo to test how vision holds up under hypoxia, hypoglycaemia and pharmacological challenge." },
   { name:"Respirometry, whole-animal to mitochondrial",
     text:"Intermittent-flow respirometry on intact animals through to high-resolution respirometry on isolated mitochondria." },
-  { name:"Haemoglobin O\u2082-binding and blood biochemistry",
+  { name:"Haemoglobin O₂-binding and blood biochemistry",
     text:"Oxygen equilibrium curves, Root and Bohr effects, and haemoglobin isoform characterization across species." }
 ];
 
@@ -481,13 +491,13 @@ const PUBLICATIONS = [
     title: "The pecten oculi regulates pH in the bird eye",
     authors: "Mikkelsen, A.V.G.T., Fog, M.H., Bundgaard, A., Kristensen, F.T., Vorup-Jensen, T., Wang, T., Williams, C.J.A., Damsgaard, C.",
     venue: "bioRxiv (posted 25 November 2026)",
-    note: "Shows that vitreous pH in the chicken eye stays close to blood pH despite CO\u2082 from the outer retina and lactic acid from the anoxic inner retina, and localises carbonic anhydrase 2 and vacuolar-type H\u207a-ATPase to the pecten oculi.",
+    note: "Shows that vitreous pH in the chicken eye stays close to blood pH despite CO₂ from the outer retina and lactic acid from the anoxic inner retina, and localises carbonic anhydrase 2 and vacuolar-type H⁺-ATPase to the pecten oculi.",
     links: [{label:"DOI", href:"https://doi.org/10.64898/2026.11.24.768906"}]
   },
   {
     year: "2026", type: "article",
     title: "Development of retinal oxygen secretion in zebrafish",
-    authors: "Rasmussen, A.S.S., Christensen, O.B., Williams, C.J.A., Menke, A., Kj\u00e6r-S\u00f8rensen, K., Oxvig, C., Nielsen, R., Damsgaard, C.",
+    authors: "Rasmussen, A.S.S., Christensen, O.B., Williams, C.J.A., Menke, A., Kjær-Sørensen, K., Oxvig, C., Nielsen, R., Damsgaard, C.",
     venue: "Comparative Biochemistry and Physiology A, 323, 112100",
     note: "Establishes oxygen secretion in the adult zebrafish retina and tracks how the choroid rete mirabile and the Root effect develop, finding that they are not acquired in the order their evolutionary history would suggest.",
     links: [{label:"DOI", href:"https://doi.org/10.1016/j.cbpa.2026.112100"}]
@@ -758,6 +768,8 @@ const UNUSED_PUBLICATIONS = [
 ];
 
 const FUNDING = [
+  { year: "2026", name: "Lundbeck Experiment Grant" },
+  { year: "2026", name: "Carlsberg Foundation Research Infrastructure" },
   { year: "2025", name: "DFF Sapere Aude" },
   { year: "2024", name: "Novo Nordisk Foundation Project Grant" },
   { year: "2024", name: "Villum Young Investigator" },
@@ -803,17 +815,17 @@ const ALUMNI = [
   { name:"Thomas Canning",           level:"Biological Project" }
 ];
 
-// Kept but NOT rendered - the News section was removed from the page.
-// To bring it back: rename this to NEWS, restore the <section id="news">
-// markup, the nav link and the renderer. The .news-item CSS is still there.
-const UNUSED_NEWS = [
-  { date:"2026", text:"Anna\u2019s preprint on pH regulation by the pecten oculi is posted on <i>bioRxiv</i>." },
-  { date:"2026", text:"Anne Sofie\u2019s paper on the development of retinal oxygen secretion in zebrafish is published in <i>Comparative Biochemistry and Physiology A</i>." },
+// Newest entry first. Rendered in the News section.
+const NEWS = [
+  { date:"2026", text:"Awarded a Lundbeck Foundation Experiment grant for a project on convergent brain hypoxia tolerance in mammals." },
+  { date:"2026", text:"Awarded a Carlsberg Foundation Research Infrastructure grant for a Seahorse XF Pro analyzer." },
+  { date:"2026", text:"Anna’s preprint on pH regulation by the pecten oculi is posted on <i>bioRxiv</i>." },
+  { date:"2026", text:"Anne Sofie’s paper on the development of retinal oxygen secretion in zebrafish is published in <i>Comparative Biochemistry and Physiology A</i>." },
   { date:"2026", text:"Christian starts as Associate Professor, Department of Biology, Aarhus University." },
   { date:"2026", text:"Our paper on oxygen-free metabolism in the bird retina is published in <i>Nature</i>." },
   { date:"2025", text:"Awarded a DFF Sapere Aude grant." },
   { date:"2024", text:"Awarded a Villum Young Investigator grant and a Novo Nordisk Foundation Project Grant." },
-  { date:"2024", text:"Naja Christensen\u2019s BSc project on visual performance in birds under high-altitude hypoxia is published in <i>Comparative Biochemistry and Physiology A</i>." },
+  { date:"2024", text:"Naja Christensen’s BSc project on visual performance in birds under high-altitude hypoxia is published in <i>Comparative Biochemistry and Physiology A</i>." },
   { date:"2023", text:"Christian starts as Tenure Track Assistant Professor, Department of Biology, Aarhus University." }
 ];
 
@@ -879,6 +891,13 @@ document.getElementById("team-grid").innerHTML = TEAM.map(p => `
 document.getElementById("alumni-list").innerHTML = ALUMNI.map(a => `
   <div class="alumni-row">
     <strong>${a.name}</strong> <span class="level">— ${a.level}</span>
+  </div>
+`).join("");
+
+document.getElementById("news-list").innerHTML = NEWS.map(n => `
+  <div class="news-item">
+    <div class="date">${n.date}</div>
+    <p>${n.text}</p>
   </div>
 `).join("");
 
